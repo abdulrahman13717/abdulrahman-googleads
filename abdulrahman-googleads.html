@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدير إعلانات قوقل - عبد الرحمن</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #4285F4;
+    --accent2: #34A853;
+    --accent3: #FBBC05;
+    --accent4: #EA4335;
+    --gold: #F9AB00;
+    --light: #f8f9ff;
+    --text: #1a1a2e;
+    --text-muted: #5f6368;
+    --card-bg: #ffffff;
+    --shadow: 0 8px 40px rgba(66,133,244,0.13);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29 0%, #1a1a2e 40%, #16213e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  /* Google dots background */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(66,133,244,0.18) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(52,168,83,0.13) 0%, transparent 40%),
+      radial-gradient(circle at 70% 10%, rgba(251,188,5,0.1) 0%, transparent 35%),
+      radial-gradient(circle at 30% 90%, rgba(234,67,53,0.1) 0%, transparent 35%);
+    pointer-events: none;
+  }
+
+  /* Floating google-colored circles */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.25;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 300px; height: 300px; background: var(--accent); top: -80px; left: -80px; animation-delay: 0s; }
+  .orb2 { width: 200px; height: 200px; background: var(--accent2); bottom: 60px; right: -60px; animation-delay: 2s; }
+  .orb3 { width: 150px; height: 150px; background: var(--accent3); top: 40%; left: 10%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .google-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .g-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .g-blue { background: #4285F4; }
+  .g-red { background: #EA4335; }
+  .g-yellow { background: #FBBC05; }
+  .g-green { background: #34A853; }
+
+  .badge-text {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .hero h1 {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    animation: fadeDown 0.9s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, #4285F4, #34A853, #FBBC05, #EA4335);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+
+  .hero-quote {
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+    margin-bottom: 50px;
+    animation: fadeDown 1s ease 0.3s both;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    padding: 18px 40px;
+    border-radius: 60px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 40px rgba(37,211,102,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeUp 1s ease 0.5s both;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 50px rgba(37,211,102,0.55);
+  }
+
+  .whatsapp-icon {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+    flex-shrink: 0;
+  }
+
+  /* ===== WHO AM I ===== */
+  .about {
+    background: #fff;
+    padding: 80px 20px;
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    background: #EEF2FF;
+    color: var(--accent);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+
+  .about-text {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    max-width: 700px;
+  }
+
+  /* ===== STEPS ===== */
+  .steps {
+    background: linear-gradient(180deg, #f0f4ff 0%, #e8f5e9 100%);
+    padding: 90px 20px;
+  }
+
+  .steps-header { text-align: center; margin-bottom: 60px; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .step-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px 30px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 4px solid transparent;
+  }
+
+  .step-card:nth-child(1) { border-top-color: var(--accent); }
+  .step-card:nth-child(2) { border-top-color: var(--accent3); }
+  .step-card:nth-child(3) { border-top-color: var(--accent2); }
+
+  .step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(66,133,244,0.18);
+  }
+
+  .step-num {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+  }
+
+  .step-card:nth-child(1) .step-num { background: #EEF2FF; color: var(--accent); }
+  .step-card:nth-child(2) .step-num { background: #FFFDE7; color: var(--accent3); }
+  .step-card:nth-child(3) .step-num { background: #E8F5E9; color: var(--accent2); }
+
+  .step-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: var(--primary);
+  }
+
+  .step-items { list-style: none; }
+
+  .step-items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #f0f0f0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  .step-items li:last-child { border-bottom: none; }
+
+  .dot-icon {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .step-card:nth-child(1) .dot-icon { background: var(--accent); }
+  .step-card:nth-child(2) .dot-icon { background: var(--accent3); }
+  .step-card:nth-child(3) .dot-icon { background: var(--accent2); }
+
+  .step-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+
+  /* ===== CTA BOTTOM ===== */
+  .cta-section {
+    background: linear-gradient(135deg, #0f0c29, #1a1a2e);
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(66,133,244,0.15) 0%, transparent 70%);
+  }
+
+  .cta-section h2 {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-section p {
+    color: rgba(255,255,255,0.55);
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0f0c29;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .hero { padding: 80px 16px 60px; }
+    .cta-btn { padding: 16px 28px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="google-badge">
+    <span class="g-dot g-blue"></span>
+    <span class="g-dot g-red"></span>
+    <span class="g-dot g-yellow"></span>
+    <span class="g-dot g-green"></span>
+    <span class="badge-text">Google Ads Expert • متخصص إعلانات قوقل</span>
+  </div>
+
+  <h1>عبد الرحمن<br><span>إدارة حملات إعلانات قوقل</span></h1>
+  <p class="hero-sub">Google Ads Campaign Management</p>
+  <p class="hero-quote">"شريكك في الوصول لجمهورك المستهدف بدقة وكفاءة عالية"</p>
+
+  <a href="https://web.whatsapp.com/send/?phone=966553141787&text=السلام+عليكم+" class="cta-btn" target="_blank">
+    <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    تواصل معنا واتساب وابدأ حملتك الحين
+  </a>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">👋 من أنا؟</span>
+      <h2 class="section-title">متخصص في بناء وإدارة<br>الحملات الإعلانية</h2>
+      <p class="about-text">
+        أنا عبد الرحمن، متخصص في بناء وإدارة الحملات الإعلانية بناءً على تحليل المنافسين، دراسة الكلمات الأكثر بحثاً، والتقسيم الاحترافي لضمان أفضل عائد على استثمارك الإعلاني.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps">
+  <div class="container">
+    <div class="steps-header reveal">
+      <span class="section-tag">الخدمات</span>
+      <h2 class="section-title">إدارة شاملة لحملاتك في 3 خطوات احترافية</h2>
+    </div>
+
+    <div class="steps-grid">
+
+      <!-- Step 1 -->
+      <div class="step-card reveal">
+        <div class="step-num">١</div>
+        <h3 class="step-title">التأسيس الذكي<br><small style="font-size:0.75rem;color:#999;font-weight:400">Setup & Strategy</small></h3>
+        <ul class="step-items">
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>استهداف دقيق:</strong> تحديد الجمهور بناءً على النية الشرائية</span>
+          </li>
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>الكلمات المفتاحية:</strong> اختيار الكلمات ذات معدل البحث العالي</span>
+          </li>
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>تتبع التحويل:</strong> ربط الإجراءات لضمان قياس العائد على الاستثمار <span class="step-tag" style="background:#EEF2FF;color:#4285F4">Conversion Tracking</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card reveal">
+        <div class="step-num">٢</div>
+        <h3 class="step-title">تحسين الأداء<br><small style="font-size:0.75rem;color:#999;font-weight:400">Optimization</small></h3>
+        <ul class="step-items">
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>رفع جودة الإعلان:</strong> لتحسين ترتيب ظهور إعلاناتك <span class="step-tag" style="background:#FFFDE7;color:#F9A825">Quality Score</span></span>
+          </li>
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>زيادة نسبة النقر:</strong> صياغة نصوص جذابة تضمن جذب الزوار <span class="step-tag" style="background:#FFFDE7;color:#F9A825">CTR</span></span>
+          </li>
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>تقليل تكلفة النقرة:</strong> إدارة المزايدات بذكاء <span class="step-tag" style="background:#FFFDE7;color:#F9A825">CPC</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card reveal">
+        <div class="step-num">٣</div>
+        <h3 class="step-title">متابعة دورية<br><small style="font-size:0.75rem;color:#999;font-weight:400">Management & Scaling</small></h3>
+        <ul class="step-items">
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>إدارة يومية:</strong> مراقبة الأداء وتجنب إهدار الميزانية</span>
+          </li>
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>تقارير مبسطة:</strong> توضح معدل التحويل وتكلفة الاكتساب <span class="step-tag" style="background:#E8F5E9;color:#2E7D32">CPA</span></span>
+          </li>
+          <li>
+            <span class="dot-icon"></span>
+            <span><strong>تحسين مستمر:</strong> رفع كفاءة الحملة للوصول لأفضل عائد <span class="step-tag" style="background:#E8F5E9;color:#2E7D32">ROAS</span></span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BOTTOM -->
+<section class="cta-section">
+  <div class="container">
+    <h2>ابدأ حملتك الإعلانية اليوم 🚀</h2>
+    <p>تواصل معنا عبر واتساب وسنبدأ فوراً في بناء حملتك</p>
+    <a href="https://web.whatsapp.com/send/?phone=966553141787&text=السلام+عليكم+" class="cta-btn" target="_blank" style="position:relative;">
+      <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      تواصل واتساب الحين
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 عبد الرحمن — مدير إعلانات قوقل</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
